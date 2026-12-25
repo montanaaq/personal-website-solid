@@ -5,8 +5,8 @@
   margin-top: 30px;
 }
 
-.container:first-child {
-  margin-top: 0;
+.container:last-child {
+  min-block-size: calc(100dvh - var(--project-anchor-offset) - var(--footer-height) - var(--gap));
 }
 
 .container h2 {

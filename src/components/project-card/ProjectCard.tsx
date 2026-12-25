@@ -50,7 +50,7 @@ const ProjectCard: Component<ProjectCardProps> = props => {
       ref={element => (container = element)}
     >
       <h2 id={props.project.url} tabindex="-1">
-        {t(props.project.nameKey)} ({t(props.project.dateKey)})
+        {t(props.project.nameKey)} ({t(props.project.monthKey)} {props.project.year})
       </h2>
       <p class={styles.description}>{t(props.project.pKey)}</p>
       <p class={styles.status}>

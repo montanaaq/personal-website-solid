@@ -10,7 +10,9 @@ export type TProject = {
   id: number
   nameKey: TranslationKey
   pKey: TranslationKey
-  dateKey: TranslationKey
+  monthKey: TranslationKey
+  year: number
+  shortNameKey?: TranslationKey
   url: string
   img?: readonly [TProjectImage, ...TProjectImage[]]
   isSupport: boolean
@@ -24,7 +26,9 @@ export const PROJECTS_LIST: TProject[] = [
     id: 1,
     nameKey: 'project.schedule-bot-name',
     pKey: 'project.schedule-bot-description',
-    dateKey: 'project.schedule-bot-date',
+    monthKey: 'month.september',
+    year: 2023,
+    shortNameKey: 'project.schedule-bot-short',
     url: 'schedulebot',
     img: [{ src: '/assets/img/schedule_bot.webp', width: 1278, height: 956 }],
     isSupport: false,
@@ -36,7 +40,9 @@ export const PROJECTS_LIST: TProject[] = [
     id: 2,
     nameKey: 'project.sneak-news-bot-name',
     pKey: 'project.sneak-news-bot-description',
-    dateKey: 'project.sneak-news-bot-date',
+    monthKey: 'month.october',
+    year: 2023,
+    shortNameKey: 'project.sneak-news-bot-short',
     url: 'sneaknews',
     img: [{ src: '/assets/img/sneak_news_bot.webp', width: 1042, height: 1840 }],
     isSupport: false,
@@ -47,7 +53,9 @@ export const PROJECTS_LIST: TProject[] = [
     id: 3,
     nameKey: 'project.uni-finder-bot-name',
     pKey: 'project.uni-finder-bot-description',
-    dateKey: 'project.uni-finder-bot-date',
+    monthKey: 'month.november',
+    year: 2023,
+    shortNameKey: 'project.uni-finder-bot-short',
     url: 'uni_finder_bot',
     img: [{ src: '/assets/img/uni_finder_bot.webp', width: 998, height: 964 }],
     isSupport: false,
@@ -57,7 +65,9 @@ export const PROJECTS_LIST: TProject[] = [
     id: 4,
     nameKey: 'project.uni-finder-website-name',
     pKey: 'project.uni-finder-website-description',
-    dateKey: 'project.uni-finder-website-date',
+    monthKey: 'month.december',
+    year: 2023,
+    shortNameKey: 'project.uni-finder-website-short',
     url: 'uni_finder_website',
     img: [{ src: '/assets/img/uni_finder_site.webp', width: 3240, height: 1974 }],
     isSupport: false,
@@ -69,7 +79,9 @@ export const PROJECTS_LIST: TProject[] = [
     id: 5,
     nameKey: 'project.personal-website-name',
     pKey: 'project.personal-website-description',
-    dateKey: 'project.personal-website-date',
+    monthKey: 'month.november',
+    year: 2023,
+    shortNameKey: 'project.personal-website-short',
     url: 'my_website',
     img: [{ src: '/assets/img/personal_site.webp', width: 1886, height: 1574 }],
     isSupport: true,
@@ -81,7 +93,9 @@ export const PROJECTS_LIST: TProject[] = [
     id: 6,
     nameKey: 'project.desks-duels-name',
     pKey: 'project.desks-duels-description',
-    dateKey: 'project.desks-duels-date',
+    monthKey: 'month.december',
+    year: 2024,
+    shortNameKey: 'project.desks-duels-short',
     url: 'desks_duels',
     img: [{ src: '/assets/img/desk_duels.webp', width: 596, height: 1280 }],
     isSupport: false,
@@ -93,7 +107,8 @@ export const PROJECTS_LIST: TProject[] = [
     id: 7,
     nameKey: 'project.alfa-ecosystem-name',
     pKey: 'project.alfa-ecosystem-description',
-    dateKey: 'project.alfa-ecosystem-date',
+    monthKey: 'month.november',
+    year: 2025,
     url: 'alfa_ecosystem',
     img: [{ src: '/assets/img/alfa_ecosystem.webp', width: 2610, height: 1660 }],
     isSupport: false,
@@ -104,7 +119,8 @@ export const PROJECTS_LIST: TProject[] = [
     id: 8,
     nameKey: 'project.juniors-bootcamp-cinema-name',
     pKey: 'project.juniors-bootcamp-cinema-description',
-    dateKey: 'project.juniors-bootcamp-cinema-date',
+    monthKey: 'month.june',
+    year: 2026,
     url: 'juniors_bootcamp_cinema',
     img: [
       { src: '/assets/img/jb-cinema/jb_main.webp', width: 5088, height: 3318 },
@@ -120,7 +136,9 @@ export const PROJECTS_LIST: TProject[] = [
     id: 9,
     nameKey: 'project.baytik-platform-name',
     pKey: 'project.baytik-platform-description',
-    dateKey: 'project.baytik-platform-date',
+    monthKey: 'month.august',
+    year: 2026,
+    shortNameKey: 'project.baytik-platform-short',
     url: 'baytik_platform',
     img: [
       {
@@ -142,7 +160,8 @@ export const PROJECTS_LIST: TProject[] = [
     id: 10,
     nameKey: 'project.green-api-name',
     pKey: 'project.green-api-description',
-    dateKey: 'project.green-api-date',
+    monthKey: 'month.october',
+    year: 2026,
     url: 'green_api',
     img: [
       { src: '/assets/img/green-api/green-api-connect.webp', width: 2400, height: 1394 },
@@ -157,7 +176,8 @@ export const PROJECTS_LIST: TProject[] = [
     id: 11,
     nameKey: 'project.personal-blog-name',
     pKey: 'project.personal-blog-description',
-    dateKey: 'project.personal-blog-date',
+    monthKey: 'month.november',
+    year: 2026,
     url: 'personal_blog',
     isSupport: true,
     link: 'https://personal-blog-omega-gilt.vercel.app',
@@ -167,7 +187,8 @@ export const PROJECTS_LIST: TProject[] = [
     id: 12,
     nameKey: 'project.mini-crm-name',
     pKey: 'project.mini-crm-description',
-    dateKey: 'project.mini-crm-date',
+    monthKey: 'month.november',
+    year: 2026,
     url: 'mini_crm',
     img: [
       { src: '/assets/img/mini-crm/crm_objects.png', width: 2940, height: 1664 },
@@ -182,7 +203,8 @@ export const PROJECTS_LIST: TProject[] = [
     id: 13,
     nameKey: 'project.local-file-share-name',
     pKey: 'project.local-file-share-description',
-    dateKey: 'project.local-file-share-date',
+    monthKey: 'month.november',
+    year: 2026,
     url: 'local_file_share',
     isSupport: false,
     source_code: 'https://github.com/montanaaq/local-file-share'
@@ -191,7 +213,8 @@ export const PROJECTS_LIST: TProject[] = [
     id: 14,
     nameKey: 'project.alfa-hack-name',
     pKey: 'project.alfa-hack-description',
-    dateKey: 'project.alfa-hack-date',
+    monthKey: 'month.october',
+    year: 2026,
     url: 'alfa_hack',
     img: [
       { src: '/assets/img/alfa-hack/01-prichina-otkaza.webp', width: 744, height: 933 },
@@ -221,5 +244,15 @@ export const PROJECTS_LIST: TProject[] = [
     isSupport: false,
     source_code: 'https://github.com/apohu-alfa/alfa-hack',
     imageClassName: 'alfa_hack_img'
+  },
+  {
+    id: 15,
+    nameKey: 'project.skill-issue-name',
+    pKey: 'project.skill-issue-description',
+    monthKey: 'month.december',
+    year: 2026,
+    url: 'skill_issue',
+    isSupport: false,
+    source_code: 'https://github.com/montanaaq/Skill-Issue-Web'
   }
 ] as const

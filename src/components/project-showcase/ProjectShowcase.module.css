@@ -16,7 +16,7 @@
     calc(var(--main-width) + 18rem + var(--gap) * 4)
   );
   margin: auto;
-  padding-block: calc(var(--header-height) + var(--gap)) calc(var(--footer-height) + var(--gap));
+  padding-block-end: calc(var(--footer-height) + var(--gap));
   padding-inline: var(--gap);
   overflow-y: auto;
   overflow-x: hidden;
@@ -32,8 +32,7 @@
 }
 
 .header {
-  margin-block: 0 1.5rem;
-  margin-inline: 0;
+  margin: 0;
 }
 
 .header h1 {
@@ -47,6 +46,7 @@
 }
 
 .post_content {
+  padding-block-start: calc(var(--header-height) + var(--gap));
   container: projects-content / inline-size;
 }
 
@@ -61,7 +61,7 @@
   min-inline-size: 0;
 }
 
-@container info-page (width <= 64rem) {
+@media (max-width: 1120px) {
   .projects_layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
@@ -84,7 +84,7 @@
 
     height: 100dvh;
     max-inline-size: 100%;
-    padding-block: calc(var(--header-height) + 15px) calc(var(--footer-height) + 15px);
+    --gap: 15px;
     padding-inline: 15px;
   }
 }

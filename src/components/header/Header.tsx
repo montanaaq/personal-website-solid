@@ -15,7 +15,9 @@ const Header: Component = () => {
   const openProjectMenu = () => {
     const dialog = document.querySelector<HTMLDialogElement>('#project-navigation-dialog')
 
-    if (dialog && !dialog.open) dialog.showModal()
+    if (!dialog || dialog.open) return
+    dialog.showModal()
+    dialog.querySelector<HTMLElement>('[aria-current="location"]')?.focus()
   }
 
   return (

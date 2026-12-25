@@ -178,12 +178,6 @@ const ProjectShowcase: Component<ProjectShowcaseProps> = props => {
 
   return (
     <main class={styles.main_post} ref={element => (scrollContainer = element)}>
-      <div class={styles.header}>
-        <h1>
-          {t('info.title')} <span>{t('info.title-highlight')}</span>
-        </h1>
-        <time datetime={today.toISOString().slice(0, 10)}>{formattedDate()}</time>
-      </div>
       <div class={styles.post_content}>
         <div class={styles.projects_layout}>
           <ProjectNav
@@ -192,6 +186,12 @@ const ProjectShowcase: Component<ProjectShowcaseProps> = props => {
             onProjectSelect={handleProjectSelect}
           />
           <div class={styles.projects_list}>
+            <div class={styles.header}>
+              <h1>
+                {t('info.title')} <span>{t('info.title-highlight')}</span>
+              </h1>
+              <time datetime={today.toISOString().slice(0, 10)}>{formattedDate()}</time>
+            </div>
             <For each={props.projects}>
               {(project, index) => (
                 <ProjectCard

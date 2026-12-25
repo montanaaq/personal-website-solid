@@ -1,7 +1,7 @@
 import type { TProject } from '@/shared/constants/project-list'
 
 import { useI18n } from '@/shared/contexts/I18nContext'
-import { type Component, For } from 'solid-js'
+import { type Component, createEffect, createMemo, For } from 'solid-js'
 
 import styles from './ProjectNav.module.css'
 
@@ -20,32 +20,71 @@ const ProjectNav: Component<ProjectNavProps> = props => {
     props.onProjectSelect(projectUrl)
   }
 
+  const groups = createMemo(() =>
+    [...new Set(props.projects.map(project => project.year))].map(year => ({
+      year,
+      projects: props.projects.filter(project => project.year === year)
+    }))
+  )
+
+  const ProjectList = () => {
+    let list: HTMLDivElement | undefined
+
+    createEffect(
+      () => props.activeProject,
+      () => {
+        const active = list?.querySelector('a[aria-current="location"]')
+        const section = active?.closest('details')
+        if (!list || !active || !section) return
+        section.open = true
+        const bounds = list.getBoundingClientRect()
+        const link = active.getBoundingClientRect()
+        if (link.top < bounds.top) list.scrollTop += link.top - bounds.top
+        else if (link.bottom > bounds.bottom) list.scrollTop += link.bottom - bounds.bottom
+      }
+    )
+
+    return (
+      <div class={styles.project_nav_list} ref={element => (list = element)}>
+        <For each={groups()}>
+          {group => (
+            <details open>
+              <summary>
+                {group.year} <span>{group.projects.length}</span>
+              </summary>
+              <ul>
+                <For each={group.projects}>
+                  {project => (
+                    <li>
+                      <a
+                        href={`#${project.url}`}
+                        title={t(project.nameKey)}
+                        aria-current={props.activeProject === project.url ? 'location' : 'false'}
+                        onClick={event => {
+                          event.preventDefault()
+                          selectProject(project.url)
+                        }}
+                      >
+                        {t(project.shortNameKey ?? project.nameKey)}
+                      </a>
+                    </li>
+                  )}
+                </For>
+              </ul>
+            </details>
+          )}
+        </For>
+      </div>
+    )
+  }
+
   return (
     <>
       <nav class={styles.project_nav} aria-label={t('info.content')}>
-        <p class={styles.project_nav_title}>{t('info.on-this-page')}</p>
-        <ul class={styles.project_nav_list}>
-          <For each={props.projects}>
-            {(project, index) => (
-              <li class={styles.project_nav_item} style={`--project-index: ${index()}`}>
-                <a
-                  href={`#${project.url}`}
-                  class={[
-                    styles.project_nav_link,
-                    { [styles.active]: props.activeProject === project.url }
-                  ]}
-                  aria-current={props.activeProject === project.url ? 'location' : undefined}
-                  onClick={event => {
-                    event.preventDefault()
-                    props.onProjectSelect(project.url)
-                  }}
-                >
-                  {t(project.nameKey)}
-                </a>
-              </li>
-            )}
-          </For>
-        </ul>
+        <p class={styles.project_nav_title}>
+          {t('info.on-this-page')} · {props.projects.length}
+        </p>
+        <ProjectList />
       </nav>
       <dialog
         id="project-navigation-dialog"
@@ -68,28 +107,7 @@ const ProjectNav: Component<ProjectNavProps> = props => {
           </button>
         </div>
         <nav aria-label={t('info.content')}>
-          <ul class={styles.project_dialog_list}>
-            <For each={props.projects}>
-              {project => (
-                <li>
-                  <a
-                    href={`#${project.url}`}
-                    class={[
-                      styles.project_dialog_link,
-                      { [styles.active]: props.activeProject === project.url }
-                    ]}
-                    aria-current={props.activeProject === project.url ? 'location' : undefined}
-                    onClick={event => {
-                      event.preventDefault()
-                      selectProject(project.url)
-                    }}
-                  >
-                    {t(project.nameKey)}
-                  </a>
-                </li>
-              )}
-            </For>
-          </ul>
+          <ProjectList />
         </nav>
       </dialog>
     </>
