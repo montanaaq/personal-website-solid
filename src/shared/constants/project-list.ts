@@ -129,6 +129,7 @@ export const PROJECTS_LIST: TProject[] = [
       { src: '/assets/img/jb-cinema/jb_tickets.webp', width: 5088, height: 3318 }
     ],
     isSupport: true,
+    link: 'https://juniors-bootcamp-cinema.vercel.app/',
     source_code: 'https://github.com/montanaaq/juniors-bootcamp-cinema',
     imageClassName: 'juniors_bootcamp_cinema_img'
   },
