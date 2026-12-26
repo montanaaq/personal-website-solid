@@ -44,6 +44,25 @@
   text-decoration-thickness: 0.04rem;
 }
 
+.github {
+  position: absolute;
+  inset-inline-end: clamp(6px, 2vw, 24px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.github:hover {
+  background: color-mix(in srgb, var(--text-color) 8%, transparent);
+}
+
+.github:focus-visible {
+  outline: 2px solid var(--secondary);
+}
+
 @media only screen and (max-width: 768px) {
   .footer {
     font-size: 0.75rem;

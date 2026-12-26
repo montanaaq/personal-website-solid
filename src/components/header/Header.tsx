@@ -38,6 +38,9 @@ const Header: Component = () => {
         </div>
         <div>
           <LanguageToggle />
+          <a href="/info" class={styles.projects_link}>
+            {t('button.projects')}
+          </a>
           <Show when={location.pathname === '/info'}>
             <button
               type="button"

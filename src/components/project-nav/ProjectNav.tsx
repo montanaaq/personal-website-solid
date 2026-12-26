@@ -1,5 +1,6 @@
 import type { TProject } from '@/shared/constants/project-list'
 
+import CloseIcon from '@/components/icons/CloseIcon'
 import { useI18n } from '@/shared/contexts/I18nContext'
 import { type Component, createEffect, createMemo, For } from 'solid-js'
 
@@ -103,7 +104,7 @@ const ProjectNav: Component<ProjectNavProps> = props => {
             aria-label={t('info.close-project-menu')}
             onClick={() => projectDialog?.close()}
           >
-            ×
+            <CloseIcon />
           </button>
         </div>
         <nav aria-label={t('info.content')}>

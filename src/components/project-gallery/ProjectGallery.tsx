@@ -1,6 +1,7 @@
 import type { TProject } from '@/shared/constants/project-list'
 import type { Component } from 'solid-js'
 
+import CloseIcon from '@/components/icons/CloseIcon'
 import { useI18n } from '@/shared/contexts/I18nContext'
 import { Link } from '@solidjs/meta'
 import { createSignal, For, Show } from 'solid-js'
@@ -133,7 +134,7 @@ const ProjectGallery: Component<ProjectGalleryProps> = props => {
         </Show>
         <form method="dialog" class={styles.preview_close}>
           <button class={styles.gallery_button} aria-label={t('info.close-screenshot')} autofocus>
-            ×
+            <CloseIcon />
           </button>
         </form>
       </dialog>
