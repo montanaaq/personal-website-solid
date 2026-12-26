@@ -146,11 +146,6 @@ export const PROJECTS_LIST: TProject[] = [
         src: '/assets/img/baytik-platform/baytik-platform-home.webp',
         width: 1920,
         height: 1120
-      },
-      {
-        src: '/assets/img/baytik-platform/baytik-platform-dashboard.webp',
-        width: 1920,
-        height: 1120
       }
     ],
     isSupport: true,
